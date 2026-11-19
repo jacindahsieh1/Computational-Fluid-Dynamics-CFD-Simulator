@@ -1,1 +1,1 @@
-# 2d-aerodynamic-wind-tunnel-simulator
+# Computational Fluid Dynamics (CFD) Simulator
