@@ -36,11 +36,45 @@ Academic Integrity Statement:
 # libraries covered in course: NumPy, Matplotlib (pyplot)
 # modules NOT covered in course: Matplotlib Animation
 import numpy as np
+import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 
-def main():
-    """Write your code here (and delete this line)."""
+""" consider putting this function in a separate file """
+#def data_visualization(u, v, X, Y, px, py):
+def data_visualization(u, v, X, Y):
+    fig, ax = plt.subplots()
+    ax.streamplot(X, Y, u, v)
+    #ax.streamplot(X, Y, u, v, (px, py))
+    plt.show()
 
+def main():
+    ## defining the grid
+    # domain size (x and y components)
+    Lx, Ly = 1.0, 1.0
+
+    # number of points in x and y
+    nx, ny = 41, 41
+
+    # grid spacing
+    dx = Lx / (nx - 1)
+    dy = Ly / (ny - 1)
+
+    # creating xy grid
+    x = np.linspace(0, Lx, nx) # x-coordinates
+    y = np.linspace(0, Ly, ny) # y-coordinates
+    X, Y = np.meshgrid(x, y) # combining coordinates into a grid
+
+    ## creating data layout
+    # velocity
+    u = np.zeros(Lx, dtype = float) # x component
+    v = np.zeros(Ly, dtype = float) # y component
+    U, V = np.meshgrid(u, v) # combining components into a grid
+
+    # pressure
+    p = np.zeros((nx, ny), dtype = float)
+    #print(p[1])
+    data_visualization(U, V, X, Y)
+    #data_visualization(u, v, X, Y, (p[1], p[0]))
 
 if __name__ == "__main__":
     main()
