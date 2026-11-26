@@ -12,7 +12,7 @@ Assignment Information:
     Date:           12/10/2026
 
 Contributors:
-    Claude.ai -- used for helping with creating an outline
+    Claude.ai -- used for helping with creating an outline and debugging
 
     Name, login@purdue [repeat for each]
 
@@ -39,13 +39,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 
-""" consider putting this function in a separate file """
-#def data_visualization(u, v, X, Y, px, py):
-def data_visualization(u, v, X, Y):
-    fig, ax = plt.subplots()
-    ax.streamplot(X, Y, u, v)
-    #ax.streamplot(X, Y, u, v, (px, py))
-    plt.show()
+from data_visualization import data_visualization
 
 def main():
     ## defining the grid
@@ -66,15 +60,11 @@ def main():
 
     ## creating data layout
     # velocity
-    u = np.zeros(Lx, dtype = float) # x component
-    v = np.zeros(Ly, dtype = float) # y component
-    U, V = np.meshgrid(u, v) # combining components into a grid
+    u = np.zeros((ny, nx), dtype = float) # x component
+    v = np.zeros((ny, nx), dtype = float) # y component
 
     # pressure
-    p = np.zeros((nx, ny), dtype = float)
-    #print(p[1])
-    data_visualization(U, V, X, Y)
-    #data_visualization(u, v, X, Y, (p[1], p[0]))
+    p = np.zeros((ny, nx), dtype = float)
 
 if __name__ == "__main__":
     main()
