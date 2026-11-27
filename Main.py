@@ -13,7 +13,10 @@ Assignment Information:
 
 Contributors:
     Claude.ai -- used for helping with creating an outline and debugging
-
+    Lorena A. Barba -- online blog article titled "CFD Python: 12 steps to
+                        Navier-Stokes" used as reference
+                        (https://lorenabarba.com/blog/cfd-python-12-steps-to-navier-stokes/)
+    
     Name, login@purdue [repeat for each]
 
     My contributor(s) helped me:
@@ -39,32 +42,11 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 
+from init import init
 from data_visualization import data_visualization
 
 def main():
-    ## defining the grid
-    # domain size (x and y components)
-    Lx, Ly = 1.0, 1.0
-
-    # number of points in x and y
-    nx, ny = 41, 41
-
-    # grid spacing
-    dx = Lx / (nx - 1)
-    dy = Ly / (ny - 1)
-
-    # creating xy grid
-    x = np.linspace(0, Lx, nx) # x-coordinates
-    y = np.linspace(0, Ly, ny) # y-coordinates
-    X, Y = np.meshgrid(x, y) # combining coordinates into a grid
-
-    ## creating data layout
-    # velocity
-    u = np.zeros((ny, nx), dtype = float) # x component
-    v = np.zeros((ny, nx), dtype = float) # y component
-
-    # pressure
-    p = np.zeros((ny, nx), dtype = float)
+ """ insert code and delete this comment """
 
 if __name__ == "__main__":
     main()
