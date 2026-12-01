@@ -61,13 +61,42 @@ u_new = np.empty(nx) # empty array
 t = 0
 
 # calculate velocity u for every value in x and store in a numpy array
+# produces a "saw-tooth function", is a computational function
+# the computational function is a numerical approximation of the velocity given the
+# time and position
 u = np.zeros(len(x))
 index = 0
 for x0 in x:
     u[index] = calc_u(t, x0, nu)
     index += 1
 
-# plot velocity
-plt.plot(x, u, marker = "o")
+# implementing discretization equation
+for n in range(nt):
+    u_new = u.copy()
+    for i in range (1, nx-1):
+        u[i] = u_new[i] - (u_new[i] * dt / dx) * (u_new[i] - u_new[i - 1]) + \
+              (nu * dt / dx**2) * (u_new[i + 1] - 2 * u_new[i] + u_new[i - 1])
+
+    # accounting for edge cases: the first and last points must be of the same value
+    # u[0] is the initial point, u[-1] is the last point
+    # u_new[-2] is used instead of u_new[-1] in order to avoid having the previous
+    # point in the array be mixed up with the last point of the array
+    u[0] = u_new[0] - (u_new[0] * dt / dx) * (u_new[0] - u_new[-2] + \
+            (nu * dt / dx**2) * (u_new[i + 1] - 2 * u_new[0] + u_new[-2]))
+    u[-1] = u[0]
+
+# calculates the analytical values for velocity, using every value in x and
+# incrementing the timestep, stores results in a numpy array
+# the analytical function gives exact values for a given time and position 
+u_analytical = np.zeros(len(x))
+index = 0
+for xi in x:
+    u_analytical[index] = calc_u(nt * dt, xi, nu)
+    index += 1
+
+# plotting velocity
+plt.plot(x, u, marker = "o", label = "Computational") # computational, "saw-tooth"
+plt.plot(x, u_analytical, label = "Analytical") # analytical
 plt.xlim([0, 2 * np.pi])
+plt.ylim([0, 10])
 plt.show()
