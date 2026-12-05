@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 
 from init import init
 
-# initializing the grid
+## initializing the grid
 Lx, Ly, nx, ny, dx, dy, X, Y, u, v, p = init()
 # dx is the spatial step
 
@@ -11,7 +11,7 @@ Lx, Ly, nx, ny, dx, dy, X, Y, u, v, p = init()
 1d diffusion: math and variables highlighted in documentation 
 under Phase 2 (11/27/2026)
 """
-
+## declaring variables
 ## nu, sigma, and dt values provided by "CFD Python: 12 steps to Navier-Stokes"
 nt = 20 # total number of timesteps
 nu = 0.3 # value of viscosity

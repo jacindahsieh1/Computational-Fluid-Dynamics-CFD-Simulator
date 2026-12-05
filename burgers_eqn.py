@@ -47,7 +47,7 @@ def calc_u(t, x, nu):
     return u
 
 
-# initializing the grid
+## initializing the grid
 Lx, Ly, nx, ny, dx, dy, X, Y, u, v, p = init(Lx = 2 * np.pi, nx = 101)
 # dx is the spatial step
 

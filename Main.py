@@ -43,7 +43,7 @@ import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 
 from init import init
-from data_visualization import data_visualization
+# from data_visualization import data_visualization # --> used for debugging
 
 def main():
  """ insert code and delete this comment """
