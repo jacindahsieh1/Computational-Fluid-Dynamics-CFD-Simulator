@@ -47,11 +47,11 @@ def calc_u(t, x, nu):
     return u
 
 
-## initializing the grid
+# initializing the grid
 Lx, Ly, nx, ny, dx, dy, X, Y, u, v, p = init(Lx = 2 * np.pi, nx = 101)
 # dx is the spatial step
 
-## variable declarations from "CFD Python: 12 steps to Navier-Stokes"
+# variable declarations from "CFD Python: 12 steps to Navier-Stokes"
 nt = 100 # total number of timesteps
 nu = 0.07 # value of viscosity
 dt = dx * nu # amount of time between each timestep
@@ -99,4 +99,5 @@ plt.plot(x, u, marker = "o", label = "Computational") # computational, "saw-toot
 plt.plot(x, u_analytical, label = "Analytical") # analytical
 plt.xlim([0, 2 * np.pi])
 plt.ylim([0, 10])
+
 plt.show()
