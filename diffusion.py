@@ -73,7 +73,7 @@ ax2.set_xlabel('x')
 ax2.set_ylabel('y')
 ax2.set_zlabel('z')
 
-# set plot title location to the right and middle of the plot assuming 1in x 2in
+# set plot title location to the right and middle of the plot assuming 1x2 dimensions
 # dimensions
 ax2.set_title('2D initial condition "hat function"', x = 2, y = 0.5)
 
@@ -110,7 +110,7 @@ def diffuse(nt, fig, pos):
     else:
         ax = fig.add_subplot(pos, projection = '3d')
 
-    # plotting velocity functioin
+    # plotting 2d diffusion function
     ax.plot_surface(X, Y, u, cmap = cm.viridis)
     ax.set_xlim(0, 2)
     ax.set_ylim(0, 2)

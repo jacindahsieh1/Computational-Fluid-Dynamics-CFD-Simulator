@@ -71,7 +71,7 @@ v = np.ones((ny, nx))
 u[int(0.5/dy): int((1/dy) + 1), int(0.5/dx): int((1/dx) + 1)] = 2
 v[int(0.5/dy): int((1/dy) + 1), int(0.5/dx): int((1/dx) + 1)] = 2
 
-# plotting the "hat function" in 3d
+# plotting the 2d "hat function"
 ax3 = fig.add_subplot(2, 3, 4, projection = '3d')
 ax3.plot_surface(X, Y, u, cmap = cm.viridis)
 ax3.set_title('2D "hat function"', y = -0.15) # sets title on bottom of graph
@@ -79,7 +79,7 @@ ax3.set_xlabel('x')
 ax3.set_ylabel('y')
 ax3.set_zlabel('z')
 
-# implementing covection equation
+# implementing 2d convection equation
 for n in range(nt + 1):
     # new arrays for u and v to store the results of the equations
     u_new = u.copy()
@@ -106,7 +106,7 @@ for n in range(nt + 1):
     v[:, 0] = 1
     v[:, -1] = 1
 
-# plotting velocity convection equation in 3d: u
+# plotting 2d velocity convection equation: u
 ax4 = fig.add_subplot(2, 3, 5, projection = '3d')
 ax4.plot_surface(X, Y, u, cmap = cm.viridis)
 ax4.set_title("2D convection equation approx for u", y = -0.15) # sets title on bottom of graph
@@ -114,7 +114,7 @@ ax4.set_xlabel('x')
 ax4.set_ylabel('y')
 ax4.set_zlabel('z')
 
-# plotting velocity convection equation in 3d: v
+# plotting 2d velocity convection equation: v
 ax5 = fig.add_subplot(2, 3, 6, projection = '3d')
 ax5.plot_surface(X, Y, v, cmap = cm.viridis)
 ax5.set_title("2D convection equation approx for v", y = -0.15) # sets title on bottom of graph

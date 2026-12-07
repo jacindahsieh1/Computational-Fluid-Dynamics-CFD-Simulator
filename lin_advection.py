@@ -72,7 +72,7 @@ u = np.ones((ny, nx)) # y-axis represents the rows, x-axis represents the column
 # 0.5/dx, 1/dx, 0.5/dy, 1/dy uses the correct spatial steps for the ranges
 u[int(0.5/dy): int((1/dy) + 1), int(0.5/dx): int((1/dx) + 1)] = 2
 
-# plotting the "hat function" in 3d
+# plotting the 2d "hat function"
 ax3 = fig.add_subplot(2, 2, 3, projection = '3d')
 ax3.plot_surface(X, Y, u, cmap = cm.viridis)
 ax3.set_title('2D "hat function"', y = -0.15) # sets title on bottom of graph
@@ -80,7 +80,7 @@ ax3.set_xlabel('x')
 ax3.set_ylabel('y')
 ax3.set_zlabel('z')
 
-# implementing convection equation in 3d
+# implementing 2d convection equation
 for n in range(nt + 1):
     u_new = u.copy() # a new array for u to store the results of the equation
     rows, cols = u.shape # getting the number of rows and columns in velocity array
@@ -96,7 +96,7 @@ for n in range(nt + 1):
             u[:, 0] = 1
             u[:, -1] = 1
 
-# plotting velocity convection function in 3d
+# plotting 2d convection function
 ax4 = fig.add_subplot(2, 2, 4, projection = '3d')
 ax4.plot_surface(X, Y, u, cmap = cm.viridis)
 ax4.set_title("2D convection equation approx", y = -0.15) # sets title on bottom of graph
