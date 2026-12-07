@@ -147,6 +147,7 @@ ax2.set_zlabel('z')
 ax2.set_title('2D initial condition "hat function', y = -0.2)
 
 # implementing discretization equation
+# new arrays for u and v to store the results of the equations
 u_new = u.copy()
 v_new = v.copy()
 for n in range(nt + 1):

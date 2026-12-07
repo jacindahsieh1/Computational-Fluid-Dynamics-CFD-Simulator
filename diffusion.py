@@ -59,8 +59,8 @@ dt = sigma * dx * dy / nu # amount of time between each timestep
 u = np.ones((ny, nx))
 
 # using the same logic and initial conditions as 1d, set the 
-# velocities in the range x = 0.5 to x = 1 to 2
-# 0.5/dx and 1/dx uses the correct spatial steps for the range
+# velocities in the range x = 0.5 to x = 1 and y = 0.5 to y = 1 to u = 2
+# 0.5/dx and 1/dx, 0.5/dy and 1/dy uses the correct spatial steps for the range
 u[int(0.5/dy): int((1/dy) + 1), int(0.5/dx): int((1/dx) + 1)] = 2
 
 # "hat function" in 3d to verify initial conditions

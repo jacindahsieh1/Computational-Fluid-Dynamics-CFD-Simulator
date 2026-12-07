@@ -66,7 +66,7 @@ u = np.ones((ny, nx))
 v = np.ones((ny, nx))
 
 # using the same logic and initial conditions as 1d, set the velocities in 
-# the range x = 0.5 to x = 1 and y = 0.5 to y = 1 to u = 2
+# the range x = 0.5 to x = 1 and y = 0.5 to y = 1 to u, v = 2
 # 0.5/dx, 1/dx, 0.5/dy, 1/dy uses the correct spatial steps for the ranges
 u[int(0.5/dy): int((1/dy) + 1), int(0.5/dx): int((1/dx) + 1)] = 2
 v[int(0.5/dy): int((1/dy) + 1), int(0.5/dx): int((1/dx) + 1)] = 2
