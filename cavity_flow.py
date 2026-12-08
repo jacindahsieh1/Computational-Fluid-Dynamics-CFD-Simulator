@@ -6,7 +6,7 @@ from init import init
 
 """
 cavity flow: math and variables highlighted in documentation 
-under Phase 2 (12/07/2026)
+under Phase 2 (12/08/2026)
 """
 
 # initializing the grid
