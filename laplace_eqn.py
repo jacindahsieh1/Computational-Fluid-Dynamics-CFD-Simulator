@@ -8,7 +8,12 @@ from init import init
 Lx, Ly, nx, ny, dx, dy, X, Y, u, v, p = init(nx = 31, ny = 31)
 # dx is the spatial step
 
-# initializing variables
+"""
+2d Laplace equation: math and variables highlighted in documentation 
+under Phase 2 (12/07/2026)
+"""
+
+# variable declarations
 c = 1 # wave speed
 x = np.linspace(0, 2, nx) # different value than what is calculated in init
 y = np.linspace(0, 1, ny) # different value than what is calculated in init
@@ -59,6 +64,7 @@ while current_diff > target_diff:
 
     current_diff = (np.sum(np.abs(p) - np.abs(p_new)) / np.sum(np.abs(p_new)))
 
+# plotting implemented Laplace equation
 ax2 = fig.add_subplot(1, 2, 2, projection = '3d')
 ax2.plot_surface(X, Y, p, cmap = cm.viridis)
 ax2.set_xlim(0, 2)
