@@ -15,8 +15,7 @@ Lx, Ly, nx, ny, dx, dy, X, Y, u, v, p = init()
 
 # declaring variables
 nt = 500 # total number of timesteps
-nit = 50 # pseudo-time variable, used when implemeniting the pressure poisson eqn
-c = 1 # wave speed
+nit = 50 # pseudo-time variable, used when implementing the pressure poisson eqn
 rho = 1 # fluid density
 nu = 0.1 # viscosity
 dt = 0.001 # amount of time between each timestep
@@ -27,7 +26,7 @@ v = np.zeros((ny, nx))
 p = np.zeros((ny, nx))
 
 # UDF that implements the discretized pressure poisson equation
-def pressure_poisson(p, dx, dy, rho, u, v, dt):
+def pressure_poisson(p, dx, dy, rho, u, v, dt, nit = 50):
     # uses nit instead of nt because the pressure-Poisson equation is solved within
     # one time step
     for n in range(nit):
@@ -56,14 +55,14 @@ def pressure_poisson(p, dx, dy, rho, u, v, dt):
 
 # UDF that implements the discretized momentum equations for u and v and uses
 # the pressure_poisson UDF for calculating pressure to create a cavity flow solver
-def cavity_flow(nt, u, v, dt, dx, dy, p, rho, nu):
+def cavity_flow(nt, u, v, dt, dx, dy, p, rho, nu, nit = 50):
     for n in range(nt):
         # new arrays to store the results of u and v
         u_new = u.copy()
         v_new = v.copy()
 
         # calculating pressure poisson for each time step
-        p = pressure_poisson(p, dx, dy, rho, u, v, dt)
+        p = pressure_poisson(p, dx, dy, rho, u, v, dt, nit)
 
         # implementing the discretized momentum equations for u and v
         u[1:-1, 1:-1] = (u_new[1:-1, 1:-1] - 
