@@ -65,6 +65,104 @@ def pressure_poisson_boundaries(p, dx, dy, rho, u, v, dt, nit = 50):
     
     return p
 
+def channel_flow(udiff, target, p, dx, dy, rho, u, v, dt, nu):
+    while udiff > target:
+        u_new = u.copy()
+        v_new = v.copy()
+
+        p = pressure_poisson_boundaries(p, dx, dy, rho, u, v, dt)
+
+        # implementing equations for momentum (u, v)
+        u[1:-1, 1:-1] = (u_new[1:-1, 1:-1] - 
+                        u_new[1:-1, 1:-1] * (dt / dx) * 
+                        (u_new[1:-1, 1:-1] - u_new[1:-1, 0:-2]) - 
+                        v_new[1:-1, 1:-1] * (dt / dy) * 
+                        (u_new[1:-1, 1:-1] - u_new[0:-2, 1:-1]) - 
+                        (dt / (rho * 2 * dx)) * 
+                        (p[1:-1, 2:] - p[1:-1, 0:-2]) + 
+                        nu * ((dt / dx**2) * 
+                        (u_new[1:-1, 2:] - 2 * u_new[1:-1, 1:-1] + u_new[1:-1, 0:-2]) + 
+                        (dt / dy**2) * 
+                        (u_new[2:, 1:-1] - 2 * u_new[1:-1, 1:-1] + u_new[0:-2, 1:-1])) + 
+                        dt * F)
+        v[1:-1, 1:-1] = (v_new[1:-1, 1:-1] - 
+                        u_new[1:-1, 1:-1] * (dt / dx) * 
+                        (v_new[1:-1, 1:-1] - v_new[1:-1, 0:-2]) - 
+                        v_new[1:-1, 1:-1] * (dt / dy) * 
+                        (v_new[1:-1, 1:-1] - v_new[0:-2, 1:-1]) - 
+                        (dt / (rho * 2 * dx)) * 
+                        (p[1:-1, 2:] - p[1:-1, 0:-2]) + 
+                        nu * ((dt / dx**2) * 
+                        (v_new[1:-1, 2:] - 2 * v_new[1:-1, 1:-1] + v_new[1:-1, 0:-2]) + 
+                        (dt / dy**2) * 
+                        (v_new[2:, 1:-1] - 2 * v_new[1:-1, 1:-1] + v_new[0:-2, 1:-1])))
+
+        # applying boundary conditions
+        # u at x = 2
+        u[1:-1, -1] = (u_new[1:-1, -1] - 
+                        u_new[1:-1, -1] * (dt / dx) * 
+                        (u_new[1:-1, -1] - u_new[1:-1, -2]) - 
+                        v_new[1:-1, -1] * (dt / dy) * 
+                        (u_new[1:-1, -1] - u_new[0:-2, -1]) - 
+                        (dt / (rho * 2 * dx)) * 
+                        (p[1:-1, 0] - p[1:-1, -2]) + 
+                        nu * ((dt / dx**2) * 
+                        (u_new[1:-1, 0] - 2 * u_new[1:-1, -1] + u_new[1:-1, -2]) + 
+                        (dt / dy**2) * 
+                        (u_new[2:, -1] - 2 * u_new[1:-1, -1] + u_new[0:-2, -1])) + 
+                        dt * F)
+
+        # u at x = 0
+        u[1:-1, 0] = (u_new[1:-1, 0] - 
+                        u_new[1:-1, 0] * (dt / dx) * 
+                        (u_new[1:-1, 0] - u_new[1:-1, -1]) - 
+                        v_new[1:-1, 0] * (dt / dy) * 
+                        (u_new[1:-1, 0] - u_new[0:-2, 0]) - 
+                        (dt / (rho * 2 * dx)) * 
+                        (p[1:-1, 1] - p[1:-1, -1]) + 
+                        nu * ((dt / dx**2) * 
+                        (u_new[1:-1, 1] - 2 * u_new[1:-1, 0] + u_new[1:-1, -1]) + 
+                        (dt / dy**2) * 
+                        (u_new[2:, 0] - 2 * u_new[1:-1, 0] + u_new[0:-2, 0])) + 
+                        dt * F)
+
+        # v at x = 2
+        v[1:-1, -1] = (v_new[1:-1, -1] - 
+                        u_new[1:-1, -1] * (dt / dx) * 
+                        (v_new[1:-1, -1] - v_new[1:-1, -2]) - 
+                        v_new[1:-1, -1] * (dt / dy) * 
+                        (v_new[1:-1, -1] - v_new[0:-2, -1]) - 
+                        (dt / (rho * 2 * dy)) * 
+                        (p[1:-1, 0] - p[1:-1, -2]) + 
+                        nu * ((dt / dx**2) * 
+                        (v_new[1:-1, 0] - 2 * v_new[1:-1, -1] + v_new[1:-1, -2]) + 
+                        (dt / dy**2) * 
+                        (v_new[2:, -1] - 2 * v_new[1:-1, -1] + v_new[0:-2, -1])))  
+
+        # v at x = 0
+        v[1:-1, 0] = (v_new[1:-1, 0] - 
+                        u_new[1:-1, 0] * (dt / dx) * 
+                        (v_new[1:-1, 0] - v_new[1:-1, -1]) - 
+                        v_new[1:-1, 0] * (dt / dy) * 
+                        (v_new[1:-1, 0] - v_new[0:-2, 0]) - 
+                        (dt / (rho * 2 * dy)) * 
+                        (p[2:, 0] - p[0:-2, 0]) + 
+                        nu * ((dt / dx**2) * 
+                        (v_new[1:-1, 1] - 2 * v_new[1:-1, 0] + v_new[1:-1, -1]) + 
+                        (dt / dy**2) * 
+                        (v_new[2:, 0] - 2 * v_new[1:-1, 0] + v_new[0:-2, 0])))
+
+        # u, v at y = 0, 2
+        u[0, :] = 0
+        u[-1, :] = 0
+        v[0, :] = 0
+        v[-1, :] = 0
+
+        # calculating udiff
+        udiff = (np.sum(u) - np.sum(u_new)) / np.sum(u)
+
+    return u, v
+
 ## declaring variables
 # initializing the grid
 Lx, Ly, nx, ny, dx, dy, X, Y, u, v, p = init()
@@ -81,101 +179,9 @@ v = np.zeros((ny, nx))
 p = np.ones((ny, nx))
 
 udiff = 1 # difference between actual momentum u and calculated momentum u
+target = 0.001 # target difference between actual and calculated momentum u
 
-while udiff > 0.001:
-    u_new = u.copy()
-    v_new = v.copy()
-
-    p = pressure_poisson_boundaries(p, dx, dy, rho, u, v, dt)
-
-    # implementing equations for momentum (u, v)
-    u[1:-1, 1:-1] = (u_new[1:-1, 1:-1] - 
-                     u_new[1:-1, 1:-1] * (dt / dx) * 
-                     (u_new[1:-1, 1:-1] - u_new[1:-1, 0:-2]) - 
-                     v_new[1:-1, 1:-1] * (dt / dy) * 
-                     (u_new[1:-1, 1:-1] - u_new[0:-2, 1:-1]) - 
-                     (dt / (rho * 2 * dx)) * 
-                     (p[1:-1, 2:] - p[1:-1, 0:-2]) + 
-                     nu * ((dt / dx**2) * 
-                     (u_new[1:-1, 2:] - 2 * u_new[1:-1, 1:-1] + u_new[1:-1, 0:-2]) + 
-                     (dt / dy**2) * 
-                     (u_new[2:, 1:-1] - 2 * u_new[1:-1, 1:-1] + u_new[0:-2, 1:-1])) + 
-                     dt * F)
-    v[1:-1, 1:-1] = (v_new[1:-1, 1:-1] - 
-                     u_new[1:-1, 1:-1] * (dt / dx) * 
-                     (v_new[1:-1, 1:-1] - v_new[1:-1, 0:-2]) - 
-                     v_new[1:-1, 1:-1] * (dt / dy) * 
-                     (v_new[1:-1, 1:-1] - v_new[0:-2, 1:-1]) - 
-                     (dt / (rho * 2 * dx)) * 
-                     (p[1:-1, 2:] - p[1:-1, 0:-2]) + 
-                     nu * ((dt / dx**2) * 
-                     (v_new[1:-1, 2:] - 2 * v_new[1:-1, 1:-1] + v_new[1:-1, 0:-2]) + 
-                     (dt / dy**2) * 
-                     (v_new[2:, 1:-1] - 2 * v_new[1:-1, 1:-1] + v_new[0:-2, 1:-1])))
-
-    # applying boundary conditions
-    # u at x = 2
-    u[1:-1, -1] = (u_new[1:-1, -1] - 
-                     u_new[1:-1, -1] * (dt / dx) * 
-                     (u_new[1:-1, -1] - u_new[1:-1, -2]) - 
-                     v_new[1:-1, -1] * (dt / dy) * 
-                     (u_new[1:-1, -1] - u_new[0:-2, -1]) - 
-                     (dt / (rho * 2 * dx)) * 
-                     (p[1:-1, 0] - p[1:-1, -2]) + 
-                     nu * ((dt / dx**2) * 
-                     (u_new[1:-1, 0] - 2 * u_new[1:-1, -1] + u_new[1:-1, -2]) + 
-                     (dt / dy**2) * 
-                     (u_new[2:, -1] - 2 * u_new[1:-1, -1] + u_new[0:-2, -1])) + 
-                     dt * F)
-
-    # u at x = 0
-    u[1:-1, 0] = (u_new[1:-1, 0] - 
-                     u_new[1:-1, 0] * (dt / dx) * 
-                     (u_new[1:-1, 0] - u_new[1:-1, -1]) - 
-                     v_new[1:-1, 0] * (dt / dy) * 
-                     (u_new[1:-1, 0] - u_new[0:-2, 0]) - 
-                     (dt / (rho * 2 * dx)) * 
-                     (p[1:-1, 1] - p[1:-1, -1]) + 
-                     nu * ((dt / dx**2) * 
-                     (u_new[1:-1, 1] - 2 * u_new[1:-1, 0] + u_new[1:-1, -1]) + 
-                     (dt / dy**2) * 
-                     (u_new[2:, 0] - 2 * u_new[1:-1, 0] + u_new[0:-2, 0])) + 
-                     dt * F)
-
-    # v at x = 2
-    v[1:-1, -1] = (v_new[1:-1, -1] - 
-                     u_new[1:-1, -1] * (dt / dx) * 
-                     (v_new[1:-1, -1] - v_new[1:-1, -2]) - 
-                     v_new[1:-1, -1] * (dt / dy) * 
-                     (v_new[1:-1, -1] - v_new[0:-2, -1]) - 
-                     (dt / (rho * 2 * dy)) * 
-                     (p[1:-1, 0] - p[1:-1, -2]) + 
-                     nu * ((dt / dx**2) * 
-                     (v_new[1:-1, 0] - 2 * v_new[1:-1, -1] + v_new[1:-1, -2]) + 
-                     (dt / dy**2) * 
-                     (v_new[2:, -1] - 2 * v_new[1:-1, -1] + v_new[0:-2, -1])))  
-
-    # v at x = 0
-    v[1:-1, 0] = (v_new[1:-1, 0] - 
-                     u_new[1:-1, 0] * (dt / dx) * 
-                     (v_new[1:-1, 0] - v_new[1:-1, -1]) - 
-                     v_new[1:-1, 0] * (dt / dy) * 
-                     (v_new[1:-1, 0] - v_new[0:-2, 0]) - 
-                     (dt / (rho * 2 * dy)) * 
-                     (p[2:, 0] - p[0:-2, 0]) + 
-                     nu * ((dt / dx**2) * 
-                     (v_new[1:-1, 1] - 2 * v_new[1:-1, 0] + v_new[1:-1, -1]) + 
-                     (dt / dy**2) * 
-                     (v_new[2:, 0] - 2 * v_new[1:-1, 0] + v_new[0:-2, 0])))
-
-    # u, v at y = 0, 2
-    u[0, :] = 0
-    u[-1, :] = 0
-    v[0, :] = 0
-    v[-1, :] = 0
-
-    # calculating udiff
-    udiff = (np.sum(u) - np.sum(u_new)) / np.sum(u)
+u, v = channel_flow(udiff, target, p, dx, dy, rho, u, v, dt, nu)
 
 # plotting channel flow
 fig = plt.figure(figsize = (15, 10)) # making a figure to plot graphs
