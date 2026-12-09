@@ -5,7 +5,7 @@ from matplotlib import cm # matplotlib's bult in colormaps
 from init import init
 
 """
-cavity flow: math and variables highlighted in documentation 
+channel flow: math and variables highlighted in documentation 
 under Phase 2 (12/08/2026)
 """
 
@@ -90,7 +90,7 @@ def channel_flow(udiff, target, p, dx, dy, rho, u, v, dt, nu):
                         (v_new[1:-1, 1:-1] - v_new[1:-1, 0:-2]) - 
                         v_new[1:-1, 1:-1] * (dt / dy) * 
                         (v_new[1:-1, 1:-1] - v_new[0:-2, 1:-1]) - 
-                        (dt / (rho * 2 * dx)) * 
+                        (dt / (rho * 2 * dy)) * 
                         (p[1:-1, 2:] - p[1:-1, 0:-2]) + 
                         nu * ((dt / dx**2) * 
                         (v_new[1:-1, 2:] - 2 * v_new[1:-1, 1:-1] + v_new[1:-1, 0:-2]) + 
