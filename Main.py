@@ -111,7 +111,7 @@ def main():
                 size = input(f"Enter a number between 0.5 and {Lx - 0.5} for" \
                              " the length of your cube's sides: ")
 
-            if is_valid_num(size):
+            if is_valid_num(size): # UDF 2
                 size = (float)(size)
                 if size > (Lx - 0.5) or size < 0.5:
                     print(f"Please enter a number between 0.5 and {Lx - 0.5}.")
@@ -134,7 +134,7 @@ def main():
             "bottom right": [Lx - Lx / 4, Lx / 4]
             }
 
-        print("\n Here is a list of locations you can choose to have your object at: ")
+        print("\nHere is a list of locations you can choose to have your object at: ")
         for key in locs:
             print(key)
         print() # blank line to separate list of locations and input questions
@@ -173,8 +173,8 @@ def main():
                         shape = shape, 
                         size = size, 
                         x_center = x_center, 
-                        y_center = y_center) # UDF 2
-    neighbor = neighboring_solid_layer(solid) # updated cells next to solid, UDF 3
+                        y_center = y_center) # UDF 3
+    neighbor = neighboring_solid_layer(solid) # updated cells next to solid, UDF 4
     u, v, p = channel_flow(udiff, 
                            target, 
                            p, 
@@ -185,7 +185,7 @@ def main():
                            f, 
                            nu, 
                            solid, 
-                           neighbor) # velocity and pressure, UDF 4
+                           neighbor) # velocity and pressure, UDF 5
 
     # plotting channel flow
     fig = plt.figure(figsize = (15, 6)) # making a figure to plot graphs
