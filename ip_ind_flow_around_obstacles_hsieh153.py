@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 from matplotlib import cm # matplotlib's bult in colormaps
 
 # importing UDFs from other files
-from layer_builder import field_neighbors
+from ip_ind_layer_builder_hsieh153 import field_neighbors
 
 """
 channel flow logic: math and variables highlighted in documentation 

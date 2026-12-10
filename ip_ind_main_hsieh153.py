@@ -18,8 +18,8 @@ Contributors:
     Lorena A. Barba -- online blog article titled "CFD Python: 12 steps to
                         Navier-Stokes" used as reference 
                         (https://lorenabarba.com/blog/cfd-python-12-steps-to-navier-stokes/)
-    * documentation found at https://docs.google.com/document/d/1W1JeR6b1kEkTl3R43A3dR9jcDNqIuvganvVVKDu76h4/edit?usp=sharing
-    * GitHub repository found at https://github.com/jacindahsieh1/Computational-Fluid-Dynamics-CFD-Simulator 
+    * documentation at https://docs.google.com/document/d/1W1JeR6b1kEkTl3R43A3dR9jcDNqIuvganvVVKDu76h4/edit?usp=sharing
+    * GitHub repository at https://github.com/jacindahsieh1/Computational-Fluid-Dynamics-CFD-Simulator 
 
     Name, login@purdue [repeat for each]
 
@@ -45,9 +45,9 @@ Academic Integrity Statement:
 import matplotlib.pyplot as plt
 
 # UDF imports
-from init import init
-from layer_builder import solid_layer, neighboring_solid_layer
-from flow_around_obstacles import channel_flow
+from ip_ind_init_hsieh153 import init
+from ip_ind_layer_builder_hsieh153 import solid_layer, neighboring_solid_layer
+from ip_ind_flow_around_obstacles_hsieh153 import channel_flow
 
 # uses a try except block to return true if a string can be passed as a float
 # and return false if a string cannot be passed as a float
