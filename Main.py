@@ -40,6 +40,7 @@ Academic Integrity Statement:
 # modules NOT covered in course: Matplotlib Animation
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib import cm
 from matplotlib.animation import FuncAnimation
 
 from init import init
@@ -48,9 +49,35 @@ from flow_around_obstacles import channel_flow
 # from data_visualization import data_visualization # --> used for debugging
 
 def main():
+    # printing introduction to program
+    print("Welcome to the 2d CFD simulator!")
+    print("Here is a list of objects you can place inside the simulation to test " \
+            "airflow:")
+
+    # printing available shapes and getting user input
+    shapes = ["Cube", "Sphere", "None"]
+    for index, object in enumerate(shapes):
+        print(f"{index + 1}: {object}")
+    shape_num = 0
+
+    # error check #1
+    while shape_num > len(shapes) or shape_num < 1:
+        shape_num = input("Enter the number corresponding to the object"
+                " you would like to test: ")
+        if shape_num.isdigit():
+            shape_num = int(shape_num)
+            if shape_num > len(shapes) or shape_num < 1: 
+                print(f"Please enter a number between 1 and {len(shapes)}.")
+        else:
+            shape_num = 0
+            print(f"Please enter a number between 1 and {len(shapes)}.")
+
+    # getting user selected shape
+    shape = shapes[shape_num - 1].lower()
+  
     ## declaring variables
     # initializing the grid
-    Lx, Ly, nx, ny, dx, dy, X, Y, u, v, p = init(nx = 41, ny = 41)
+    Lx, Ly, nx, ny, dx, dy, X, Y, u, v, p = init(nx = 81, ny = 81)
     # dx is the spatial step
     nt = 10 # total number of timesteps
     rho = 1 # fluid density
@@ -58,15 +85,9 @@ def main():
     f = 1 # source term
     dt = 0.01 # amount of time between each timestep
 
-    # array of zeros for momentum (u, v), and ones for pressure (p)
-    u = np.zeros((ny, nx))
-    v = np.zeros((ny, nx))
-    p = np.ones((ny, nx))
-
     udiff = 1 # difference between no momentum u and calculated momentum u
     target = 0.001 # target difference between actual and calculated momentum u
 
-    shape = "circle"
     solid = solid_layer(X, Y, shape = shape) # no shape
     neighbor = neighboring_solid_layer(solid) # updated cells next to solid
     u, v, p = channel_flow(udiff, target, p, dx, dy, rho, u, v, dt, f, nu, solid, neighbor)
@@ -76,12 +97,14 @@ def main():
 
     # plotting arrows at every 3rd point
     ax1 = fig.add_subplot(2, 2, 1)
-    ax1.quiver(X[::3, ::3], Y[::3, ::3], u[::3, ::3], v[::3, ::3])
+    ax1.quiver(X[::3, ::3], Y[::3, ::3], u[::3, ::3], v[::3, ::3]) # arrows
+    ax1.contourf(X, Y, solid.astype(float), levels = [0.5, 1.5], colors = 'gray') # object
     ax1.set_title('every 3rd point plotted')
 
     # plotting arrows at every point
-    ax2 = fig.add_subplot(2, 2, 4)
-    ax2.quiver(X, Y, u, v)
+    ax2 = fig.add_subplot(2, 2, 2)
+    ax2.quiver(X, Y, u, v) # arrows
+    ax2.contourf(X, Y, solid.astype(float), levels = [0.5, 1.5], colors = 'gray') # object
     ax2.set_title('every point plotted')
 
     plt.show()

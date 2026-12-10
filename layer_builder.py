@@ -4,7 +4,7 @@ import numpy as np
 # the boolean value True (1)
 # - (X, Y) represents the whole grid
 # - shape is the string containing the shape name
-#   - current shapes are square, circle, or none
+#   - current shapes are cube (square), sphere (circle), or none
 #   - default none
 # - (x_center, y_center) represents the center of the shape in the grid
 # - size is the size of the shape, default 0.25 times the length of the grid
@@ -20,11 +20,11 @@ def solid_layer(X, Y, shape = None, x_center = None, y_center = None, size = Non
         size = 0.25 * (X.max() - X.min())
 
     # returning arrays of True or False based on shape
-    if shape is None:
+    if shape == "none":
         return np.zeros(X.shape, dtype = bool)
-    elif shape == "square":
+    elif shape == "cube":
         return (np.abs(X - x_center) <= size / 2) & (np.abs(Y - y_center) <= size / 2)
-    elif shape == "circle":
+    elif shape == "sphere":
         # equation of a circle: x^2 + y^2 = r^2
         return (X - x_center)**2 + (Y - y_center)**2 <= (size / 2)**2
     else:
