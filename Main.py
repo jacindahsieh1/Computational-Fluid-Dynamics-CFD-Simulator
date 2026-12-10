@@ -14,9 +14,11 @@ Assignment Information:
 Contributors:
     Claude.ai -- used for helping with creating an outline and debugging
     Lorena A. Barba -- online blog article titled "CFD Python: 12 steps to
-                        Navier-Stokes" used as reference
+                        Navier-Stokes" used as reference 
                         (https://lorenabarba.com/blog/cfd-python-12-steps-to-navier-stokes/)
-    
+    * documentation found at https://docs.google.com/document/d/1W1JeR6b1kEkTl3R43A3dR9jcDNqIuvganvVVKDu76h4/edit?usp=sharing
+    * GitHub repository found at https://github.com/jacindahsieh1/Computational-Fluid-Dynamics-CFD-Simulator 
+
     Name, login@purdue [repeat for each]
 
     My contributor(s) helped me:
@@ -77,32 +79,36 @@ def main():
   
     ## declaring variables
     # initializing the grid
-    Lx, Ly, nx, ny, dx, dy, X, Y, u, v, p = init(nx = 81, ny = 81)
+    Lx, Ly, nx, ny, dx, dy, X, Y, u, v, p = init(nx = 41, ny = 41)
     # dx is the spatial step
     nt = 10 # total number of timesteps
     rho = 1 # fluid density
     nu = 0.1 # viscosity
     f = 1 # source term
-    dt = 0.01 # amount of time between each timestep
+    dt = 0.001 # amount of time between each timestep
 
     udiff = 1 # difference between no momentum u and calculated momentum u
-    target = 0.001 # target difference between actual and calculated momentum u
+    target = 0.00002 # target difference between actual and calculated momentum u
 
-    solid = solid_layer(X, Y, shape = shape) # no shape
+    # a lower size for the shape causes the sphere to look jagged and not like a 
+    # circle -- I believe this is because a smaller size results in a smaller
+    # diameter, which means there are less pixels/blocks to form a smooth curve
+    solid = solid_layer(X, Y, shape = shape, size = 0.5)
     neighbor = neighboring_solid_layer(solid) # updated cells next to solid
     u, v, p = channel_flow(udiff, target, p, dx, dy, rho, u, v, dt, f, nu, solid, neighbor)
 
     # plotting channel flow
-    fig = plt.figure(figsize = (15, 10)) # making a figure to plot graphs
+    fig = plt.figure(figsize = (15, 6)) # making a figure to plot graphs
+    fig.suptitle(f"airflow velocity (u, v) for the selected {shape}")
 
     # plotting arrows at every 3rd point
-    ax1 = fig.add_subplot(2, 2, 1)
+    ax1 = fig.add_subplot(1, 2, 1)
     ax1.quiver(X[::3, ::3], Y[::3, ::3], u[::3, ::3], v[::3, ::3]) # arrows
     ax1.contourf(X, Y, solid.astype(float), levels = [0.5, 1.5], colors = 'gray') # object
     ax1.set_title('every 3rd point plotted')
 
     # plotting arrows at every point
-    ax2 = fig.add_subplot(2, 2, 2)
+    ax2 = fig.add_subplot(1, 2, 2)
     ax2.quiver(X, Y, u, v) # arrows
     ax2.contourf(X, Y, solid.astype(float), levels = [0.5, 1.5], colors = 'gray') # object
     ax2.set_title('every point plotted')

@@ -7,8 +7,9 @@ from init import init
 from layer_builder import field_neighbors
 
 """
-channel flow: math and variables highlighted in documentation 
-under Phase 2 (12/08/2026)
+channel flow logic: math and variables highlighted in documentation 
+under Phase 2 (12/08/2026), pressure variables replaced with adjusted
+values to account for obstacles
 """
 
 # UDF that implements the discretized pressure poisson equation with 
@@ -44,21 +45,23 @@ def pressure_poisson_boundaries(p, dx, dy, rho, u, v, dt, neighbors, nit = 50):
                         (p_top[1:-1, -1] + p_bottom[1:-1, -1]) * dx**2) / 
                         (2 * (dx**2 + dy**2)) - 
                         (rho * dx**2 * dy**2) / (2 * (dx**2 + dy**2)) * 
-                        ((1/dt) * ((u[1:-1, 0] - u[1:-1, -2]) / (2 * dx) +
-                         (v[2:, -1] - v[0:-2, -1]) / (2 * dy))) -
-                         (u[1:-1, 0] - u[1:-1, -2]) / (2 * dx) *
-                         (u[1:-1, 0] - u[1:-1, -2]) / (2 * dx) - 
-                         2 * ((u[2:, 0] - u[0:-2, 0]) / (2 * dy)) * 
+                        ((1/dt) * 
+                         ((u[1:-1, 0] - u[1:-1, -2]) / (2 * dx) +
+                         (v[2:, -1] - v[0:-2, -1]) / (2 * dy)) -
+                         ((u[1:-1, 0] - u[1:-1, -2]) / (2 * dx) *
+                         (u[1:-1, 0] - u[1:-1, -2]) / (2 * dx)) - 
+                         2 * ((u[2:, -1] - u[0:-2, -1]) / (2 * dy)) * 
                          ((v[1:-1, 0] - v[1:-1, -2]) / (2 * dx)) - 
                          ((v[2:, -1] - v[0:-2, -1]) / (2 * dy)) * 
-                         ((v[2:, -1] - v[0:-2, -1]) / (2 * dy)))
+                         ((v[2:, -1] - v[0:-2, -1]) / (2 * dy))))
         
         # at x = 0
         p[1:-1, 0] = (((p_right[1:-1, 0] + p_left[1:-1, 0]) * dy**2 + 
                         (p_top[1:-1, 0] + p_bottom[1:-1, 0]) * dx**2) / 
                         (2 * (dx**2 + dy**2)) - 
                         (rho * dx**2 * dy**2) / (2 * (dx**2 + dy**2)) * 
-                        ((1/dt) * ((u[1:-1, 1] - u[1:-1, -1]) / (2 * dx) +
+                        ((1/dt) * 
+                         ((u[1:-1, 1] - u[1:-1, -1]) / (2 * dx) +
                          (v[2:, 0] - v[0:-2, 0]) / (2 * dy)) -
                          ((u[1:-1, 1] - u[1:-1, -1]) / (2 * dx) *
                          (u[1:-1, 1] - u[1:-1, -1]) / (2 * dx)) - 
@@ -75,9 +78,10 @@ def pressure_poisson_boundaries(p, dx, dy, rho, u, v, dt, neighbors, nit = 50):
 
 # UDF that calculates the momentum updates for channel flow and stops when momentum 
 # is stable (close to 0)
-def channel_flow(udiff, target, p, dx, dy, rho, u, v, dt, F, nu, solid, neighbors):
+def channel_flow(udiff, target, p, dx, dy, rho, u, v, dt, F, nu, solid, neighbors, max_steps = 5000):
     fluid = ~solid # where there is no solid object, there is fluid
-    while udiff > target:
+    stepcount = 0
+    while udiff > target and stepcount < max_steps:
         u_new = u.copy()
         v_new = v.copy()
 
@@ -178,6 +182,7 @@ def channel_flow(udiff, target, p, dx, dy, rho, u, v, dt, F, nu, solid, neighbor
         v[solid] = 0
 
         # calculating udiff for only the fluid parts
-        udiff = (np.sum(u[fluid]) - np.sum(u_new[fluid])) / np.sum(u[fluid])
+        udiff = abs(np.sum(u[fluid]) - np.sum(u_new[fluid])) / abs(np.sum(u[fluid]))
+        stepcount += 1
 
     return u, v, p
