@@ -1,3 +1,14 @@
+"""
+This file contains three (3) UDFs, called solid_layer, neighboring_solid_layer, and
+field_neighbors, to create three separate layers adjusting the grid and (pressure)
+field to accomodate for objects. The UDF solid_layer creates a 2D array of boolean
+values where True corresponds to the exact coordinates an inputted object occupy on
+the grid. The UDF neighboring_solid_layer creates a 2D array of boolean values where 
+True corresponds to the immediate coordinates surrounding the object on the grid. The
+UDF field_neighbors adjusts the field so that the two outward extending adjacent
+coordinates for each point along the object's perimeter have the same value.
+"""
+
 import numpy as np
 
 # create a layer containing the solid object, where the solid object is marked as

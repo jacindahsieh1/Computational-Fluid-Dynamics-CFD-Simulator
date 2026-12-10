@@ -1,9 +1,17 @@
+"""
+This file contains one (1) UDF, called init, to initialize the base grid of size
+2x2 and 41 points in both the x- and y-directions.
+"""
+
 import numpy as np
 
 # initialization of grid
-# default values: a domain size of 2.0x2.0 and 41 points in the x and
+# default values: a domain size of 2.0x2.0 and 41 points in the x- and
 # y directions
 def init(Lx = 2.0, Ly = 2.0, nx = 41, ny = 41):
+    if Lx != Ly:
+        raise ValueError("Error: the grid must be a square")
+
     ## defining the grid
     # grid spacing
     dx = Lx / (nx - 1)
@@ -22,5 +30,4 @@ def init(Lx = 2.0, Ly = 2.0, nx = 41, ny = 41):
     # pressure
     p = np.zeros((ny, nx), dtype = float)
 
-    """ may not need this many returned values -- TBD """
-    return Lx, Ly, nx, ny, dx, dy, X, Y, u, v, p
+    return Lx, dx, dy, X, Y, u, v, p

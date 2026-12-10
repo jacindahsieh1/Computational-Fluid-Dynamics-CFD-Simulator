@@ -1,9 +1,19 @@
+"""
+This file contains two (2) UDFs, called pressure_poisson_boundaries and channel_flow,
+to calculate the pressure and velocity of the fluid. The UDF 
+pressure_poisson_boundaries implements the pressure-Poisson equation, which is
+provided in Lorena Barba's guide "CFD Python: 12 steps to Navier-Stokes", but with
+adjusted pressure field values calculated in layer_builder to account for objects.
+Similarly, the UDF channel_flow implements the momentum equations for the fluid's
+velocity in both u- and v- (x- and y-) directions, provided in Barba's guide, with
+adjusted pressure field values and boundary conditions to account for objects.
+"""
+
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib import cm # matplotlib's bult in colormaps
 
 # importing UDFs from other files
-from init import init
 from layer_builder import field_neighbors
 
 """
@@ -171,13 +181,13 @@ def channel_flow(udiff, target, p, dx, dy, rho, u, v, dt, F, nu, solid, neighbor
                         (dt / dy**2) * 
                         (v_new[2:, 0] - 2 * v_new[1:-1, 0] + v_new[0:-2, 0])))
 
-        # u, v at y = 0, 2
+        # <u, v> at y = 0, 2
         u[0, :] = 0
         u[-1, :] = 0
         v[0, :] = 0
         v[-1, :] = 0
 
-        # setting u, v to 0 where there is a solid in the field
+        # setting <u, v> to 0 where there is a solid in the field
         u[solid] = 0
         v[solid] = 0
 
