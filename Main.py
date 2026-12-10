@@ -63,7 +63,7 @@ def main():
     Lx, dx, dy, X, Y, u, v, p = init() # dx is the spatial step
 
     # printing introduction to program
-    print("\nWelcome to the 2D CFD simulator! \n")
+    print("\nWelcome to the 2D Computational Fluid Dynamics (CFD) simulator! \n")
     print("Here is a list of objects you can place inside the simulation to test " \
             "airflow:")
 
