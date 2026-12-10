@@ -12,6 +12,7 @@ Markdown syntax: [syntax](https://www.markdownguide.org/basic-syntax/)
 
 coding process: [documentation](https://docs.google.com/document/d/1W1JeR6b1kEkTl3R43A3dR9jcDNqIuvganvVVKDu76h4/edit?usp=sharing)
 
+referenced tutorial: [CFD Python: 12 steps to Navier-Stokes by Lorena Barba](https://lorenabarba.com/blog/cfd-python-12-steps-to-navier-stokes/)
 
 claude.ai chats:
 
