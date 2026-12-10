@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib import cm # matplotlib's bult in colormaps
 
-from init import init
+from init_tutorial import init
 
 ## "CFD Python: 12 steps to Navier-Stokes" imports sympy to calculate these
 ## functions. However, I am unable to import sympy onto my computer, so these

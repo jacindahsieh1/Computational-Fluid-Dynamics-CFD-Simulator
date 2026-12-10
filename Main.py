@@ -42,12 +42,12 @@ Academic Integrity Statement:
 # modules NOT covered in course: Matplotlib Animation
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib import cm
 from matplotlib.animation import FuncAnimation
 
 from init import init
 from layer_builder import solid_layer, neighboring_solid_layer
 from flow_around_obstacles import channel_flow
+from plotter import plot
 # from data_visualization import data_visualization # --> used for debugging
 
 def main():
@@ -57,7 +57,7 @@ def main():
             "airflow:")
 
     # printing available shapes and getting user input
-    shapes = ["Cube", "Sphere", "None"]
+    shapes = ["None", "Cube", "Sphere"]
     for index, object in enumerate(shapes):
         print(f"{index + 1}: {object}")
     shape_num = 0
@@ -97,23 +97,7 @@ def main():
     neighbor = neighboring_solid_layer(solid) # updated cells next to solid
     u, v, p = channel_flow(udiff, target, p, dx, dy, rho, u, v, dt, f, nu, solid, neighbor)
 
-    # plotting channel flow
-    fig = plt.figure(figsize = (15, 6)) # making a figure to plot graphs
-    fig.suptitle(f"airflow velocity (u, v) for the selected {shape}")
-
-    # plotting arrows at every 3rd point
-    ax1 = fig.add_subplot(1, 2, 1)
-    ax1.quiver(X[::3, ::3], Y[::3, ::3], u[::3, ::3], v[::3, ::3]) # arrows
-    ax1.contourf(X, Y, solid.astype(float), levels = [0.5, 1.5], colors = 'gray') # object
-    ax1.set_title('every 3rd point plotted')
-
-    # plotting arrows at every point
-    ax2 = fig.add_subplot(1, 2, 2)
-    ax2.quiver(X, Y, u, v) # arrows
-    ax2.contourf(X, Y, solid.astype(float), levels = [0.5, 1.5], colors = 'gray') # object
-    ax2.set_title('every point plotted')
-
-    plt.show()
+    plot(shape, X, Y, u, v, solid)
 
 if __name__ == "__main__":
     main()

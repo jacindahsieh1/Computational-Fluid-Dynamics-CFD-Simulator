@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib import cm # matplotlib's bult in colormaps
 
-from init import init
+from init_tutorial import init
 
 """
 2d Poisson equation: math and variables highlighted in documentation 

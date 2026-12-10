@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib import cm # matplotlib's bult in colormaps
 
-from init import init
+from init_tutorial import init
 
 # initializing the grid
 Lx, Ly, nx, ny, dx, dy, X, Y, u, v, p = init()
