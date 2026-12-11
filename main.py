@@ -45,9 +45,9 @@ Academic Integrity Statement:
 import matplotlib.pyplot as plt
 
 # UDF imports
-from ip_ind_init_hsieh153 import init
-from ip_ind_layer_builder_hsieh153 import solid_layer, neighboring_solid_layer
-from ip_ind_flow_around_obstacles_hsieh153 import channel_flow
+from init import init
+from layer_builder import solid_layer, neighboring_solid_layer
+from flow_around_obstacles import channel_flow
 
 # uses a try except block to return true if a string can be passed as a float
 # and return false if a string cannot be passed as a float

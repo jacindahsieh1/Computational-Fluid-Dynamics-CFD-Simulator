@@ -12,7 +12,7 @@ adjusted pressure field values and boundary conditions to account for objects.
 import numpy as np
 
 # importing UDFs from other files
-from ip_ind_layer_builder_hsieh153 import field_neighbors
+from layer_builder import field_neighbors
 
 """
 channel flow logic: math and variables highlighted in documentation 
