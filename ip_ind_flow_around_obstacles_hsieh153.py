@@ -10,8 +10,6 @@ adjusted pressure field values and boundary conditions to account for objects.
 """
 
 import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib import cm # matplotlib's bult in colormaps
 
 # importing UDFs from other files
 from ip_ind_layer_builder_hsieh153 import field_neighbors
